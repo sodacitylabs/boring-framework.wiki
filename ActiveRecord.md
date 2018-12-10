@@ -17,7 +17,7 @@ ActiveRecords have a limited set of features that you'll commonly use to interac
 | `update` | update a row in the database based on the model values |
 
 ## Naming Conventions
-WIP
+ActiveRecord uses specific naming conventions for mapping Models to database table names and columns. A Model should have a singular form while the database table will be Plural. The database table name and columns are also snake-cased around capital letters so `BlogPost` would map to `blog_posts` whereas `Blogpost` would map to `blogposts`.
 
 ## Schema Conventions
 WIP 
