@@ -121,7 +121,6 @@ Refresh the page and you should see your title!
 
 To create BlogPosts we'll need a form in our HTML. Add this code below your title:
 ```
-<h1>New BlogPosts</h1>
 <form id="createPostForm" action="/blog_posts" method="POST">
   <label for="title">Title</label>
   <input type="text" name="title">
