@@ -101,45 +101,45 @@ this will print all our defined routes by finding every action defined in the ap
 | GET | /hello | hello#index |
 | GET | / | hello#index |
 
-Next we'll build out the various features to create and view the Articles in our blog.
+Next we'll build out the various features to create and view the BlogPosts in our blog.
 
-### Creating Articles
-We'll need a place to create new Articles. A typical route for doing that would be [http://localhost:3000/articles/new](http://localhost:3000/articles/new). If you navigate to that url, you'll see an error page with the message:
+### Creating BlogPosts
+We'll need a place to create new BlogPosts. A typical route for doing that would be [http://localhost:3000/blog_posts/new](http://localhost:3000/blog_posts/new). If you navigate to that url, you'll see an error page with the message:
 ```
 Routing Error
-No route matches [GET] "/articles/new"
+No route matches [GET] "/blog_posts/new"
 ```
-This error page shows because we need both an Articles Controller as well as a `new` action defined for it. To create a page for creating new Articles we can use the command line:
+This error page shows because we need both an BlogPosts Controller as well as a `new` action defined for it. To create a page for creating new BlogPosts we can use the command line:
 ```
-$ ./bin/boring.sh generate controller Articles new
+$ ./bin/boring.sh generate controller BlogPosts new
 ```
-You can now open `app/views/articles/new.html.ejs` and replace all the html code with:
+You can now open `app/views/blog_posts/new.html.ejs` and replace all the html code with:
 ```
-<h1>New Article</h1>
+<h1>New BlogPost</h1>
 ```
 Refresh the page and you should see your title! 
 
-To create Articles we'll need a form in our HTML. Add this code below your title:
+To create BlogPosts we'll need a form in our HTML. Add this code below your title:
 ```
-<h1>New Article</h1>
-<form id="createArticleForm" action="/articles" method="POST">
+<h1>New BlogPosts</h1>
+<form id="createPostForm" action="/blog_posts" method="POST">
   <label for="title">Title</label>
   <input type="text" name="title">
 
   <label for="text">Text</label>
   <input type="text" name="text">
 
-  <button type="submit">Save Article</button>
+  <button type="submit">Save Blog Post</button>
 </form>
 <script type="text/javascript">
   (function() {
-    var form = document.getElementById("createArticleForm");
+    var form = document.getElementById("createPostForm");
     form.addEventListener("submit", function() {
       event.preventDefault();
 
       var xhr = new XMLHttpRequest();
 
-      xhr.open('POST', "/articles", true);
+      xhr.open('POST', "/blog_posts", true);
       xhr.setRequestHeader('Content-type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
@@ -158,83 +158,83 @@ To create Articles we'll need a form in our HTML. Add this code below your title
 </script>
 ```
 If you submit the form, you'll see another routing error because we haven't created an Action to handle
-Article creation. Let's do that now.
+BlogPost creation. Let's do that now.
 
-### Saving new Articles
-To be able to create our Articles, we need a `create` Action for our Articles Controller. Let's do that now:
+### Saving new BlogPosts
+To be able to create our BlogPosts, we need a `create` Action for our BlogPosts Controller. Let's do that now:
 ```
-$ ./bin/boring.sh generate action create Articles
+$ ./bin/boring.sh generate action create BlogPosts
 ```
-If you resubmit the form, you'll notice that nothing happens. That's because Boring sends back an HTTP response of `204 No Content` by default for unimplemented JSON endpoints. Our create endpoint will save Articles into our database.
+If you resubmit the form, you'll notice that nothing happens. That's because Boring sends back an HTTP response of `204 No Content` by default for unimplemented JSON endpoints. Our create endpoint will save BlogPosts into our database.
 
-To save our Articles we need to create a _Model_. Models use singular names but are stored in our database in tables with pluralized names. To create our Article Model we run:
+To save our BlogPosts we need to create a _Model_. Models use singular names but are stored in our database in tables with pluralized names. To create our BlogPosts Model we run:
 ```
-$ ./bin/boring.sh generate model Article title:string text:text
+$ ./bin/boring.sh generate model BlogPost title:string text:text
 ```
-You just created a new Model with 2 attributes: title and text. Those attributes are automatically mapped to the `articles` table created by the database _Migration_. Migrations make it easy to create and modify tables as well as other tasks for managing your database. Migration files always start with a timestamp to ensure that they're run in chronological order. To run your migrations we can use the CLI again:
+You just created a new Model with 2 attributes: title and text. Those attributes are automatically mapped to the `blog_posts` table created by the database _Migration_. Migrations make it easy to create and modify tables as well as other tasks for managing your database. Migration files always start with a timestamp to ensure that they're run in chronological order. To run your migrations we can use the CLI again:
 ```
 $ ./bin/boring.sh migrate
 ```
 
-Next we'll update our `create` Action to save our form's data into the database. Update the `create` endpoint to create an instance of your Article model and then save it to the database. Then redirect to that Article's details page:
+Next we'll update our `create` Action to save our form's data into the database. Update the `create` endpoint to create an instance of your BlogPost model and then save it to the database. Then redirect to that BlogPosts' details page:
 ```
-const Article = require('../models/Article');
+const BlogPost = require('../models/BlogPost');
 const uuid = require('uuid');
 
-module.exports = class ArticlesController {
+module.exports = class BlogPostsController {
   static async create(req, res) { 
-    const article = new Article({id: uuid.v4(), title: req.body.title, text: req.body.text});
+    const post = new BlogPost({id: uuid.v4(), title: req.body.title, text: req.body.text});
 
-    await article.save();
+    await post.save();
 
-    res.redirectTo(`/articles/${article.id}`);
+    res.redirectTo(`/blog_posts/${post.id}`);
   }
   // .... other code
 };
 ```
-If you reload your webpage and web server then you'll be able to submit the form and once again you'll see a Routing Error. That's because we haven't defined our `show` action for viewing the details for a specific Article. Thus, the redirect to the route `/articles/:id` fails.
+If you reload your webpage and web server then you'll be able to submit the form and once again you'll see a Routing Error. That's because we haven't defined our `show` action for viewing the details for a specific BlogPost. Thus, the redirect to the route `/blog_post/:id` fails.
 
-### Showing an Article's details
-To see the details of an Article we need `GET /articles/:id` route that will use our Articles Controller's `show` action to render a UI. The special `:id` gets filled in by Boring for incoming HTTP requests and should be the `id` for a particular Article. Let's add the show action now:
+### Showing a BlogPosts' details
+To see the details of an BlogPost we need `GET /blog_posts/:id` route that will use our BlogPosts Controller's `show` action to render a UI. The special `:id` gets filled in by Boring for incoming HTTP requests and should be the `id` for a particular BlogPost. Let's add the show action now:
 ```
-$ ./bin/boring.sh generate action show Articles
+$ ./bin/boring.sh generate action show BlogPosts
 ```
-You'll notice that we created a `show` action function in our Articles controller. Replace it's contents with this:
+You'll notice that we created a `show` action function in our BlogPosts controller. Replace it's contents with this:
 ```
 static async show(req, res) {
-  const article = await Article.find(req.params.id);
+  const post = await BlogPost.find(req.params.id);
 
   res.render({
-    article
+    post
   });
 }
 ```
-`Find` is a function of ActiveRecord Models that looks for a specific `id` in our database. Passing our `article` variable to the render function makes sure that we can reference it in our Embedded Javascript (EJS) templates. Now replace the contents of the `show` view with:
+`Find` is a function of ActiveRecord Models that looks for a specific `id` in our database. Passing our `post` variable to the render function makes sure that we can reference it in our Embedded Javascript (EJS) templates. Now replace the contents of the `show` view with:
 ```
 <p>
   <strong>Title:</strong>
-  <%- article.title %>
+  <%- post.title %>
 </p>
 
 <p>
   <strong>Text:</strong>
-  <%- article.text %>
+  <%- post.text %>
 </p>
 ```
-With this you can create new articles and view their details!
+With this you can create new blog posts and view their details!
 
-### Listing All Articles
-We need a way to view all the Articles in our Blog. To do that we use the `index` action to render a list. Let's create our `index` action:
+### Listing All BlogPosts
+We need a way to view all the BlogPosts in our Blog. To do that we use the `index` action to render a list. Let's create our `index` action:
 ```
-$ ./bin/boring.sh generate action index Articles
+$ ./bin/boring.sh generate action index BlogPosts
 ```
 If you replace the `index` action function with:
 ```
 static async index(req, res) {
-  const articles = await Article.all();
+  const posts = await BlogPost.all();
 
   res.render({
-    articles
+    posts
   });
 }
 ```
@@ -247,67 +247,67 @@ and replace your `index` view with:
     <th colspan="2"></th>
   </tr>
 
-  <% articles.forEach(function(article){ %>
+  <% posts.forEach(function(post){ %>
     <tr>
-      <td><%- article.title %></td>
-      <td><%- article.text %></td>
-      <td><a href="/articles/<%- article.id %>">Show</a></td>
+      <td><%- post.title %></td>
+      <td><%- post.text %></td>
+      <td><a href="/blog_posts/<%- post.id %>">Show</a></td>
     </tr>
   <% }); %>
 </table>
 ```
-Now if you go to [http://localhost:3000/articles](http://localhost:3000/articles) you'll see a list of all the Articles you've created that you can see each of the details by clicking on their link.
+Now if you go to [http://localhost:3000/blog_posts](http://localhost:3000/blog_posts) you'll see a list of all the BlogPosts you've created that you can see each of the details by clicking on their link.
 
 ### Linking our Views
-Let's take a moment to link all of the pages we've built so far to each other. For our Hello, World page lets add a link to all the articles:
+Let's take a moment to link all of the pages we've built so far to each other. For our Hello, World page lets add a link to all the posts:
 ```
 <h1>Hello, World!</h1>
-<a href="http://localhost:3000/articles">My Blog</a>
+<a href="http://localhost:3000/blog_posts">My Blog</a>
 ```
-then on our `/articles` list add a link to creating a new article above our `table`:
+then on our `/blog_posts` list add a link to creating a new post above our `table`:
 ```
-<a href="http://localhost:3000/articles/new">New Article</a>
+<a href="http://localhost:3000/blog_posts/new">New Blog Post</a>
 ```
 Now all of our separate Views are linked together!
 
-### Updating Articles
-To update an existing article, we need to `edit` it. The `edit` Action will show a form with the Article's
+### Updating BlogPosts
+To update an existing post, we need to `edit` it. The `edit` Action will show a form with the BlogPosts'
 values filled in that we can change. To do that, create the edit action on the command line:
 ```
-$ ./bin/boring.sh generate action edit Articles
+$ ./bin/boring.sh generate action edit BlogPosts
 ```
-Then we can add code to our `edit` action to pass the existing Article to the edit View (it will look _very_ familiar):
+Then we can add code to our `edit` action to pass the existing BlogPosts to the edit View (it will look _very_ familiar):
 ```
 static async edit(req, res) {
-  const article = await Article.find(req.params.id);
+  const post = await BlogPost.find(req.params.id);
 
   res.render({
-    article
+    post
   });
 }
 ```
 And then we just need to create our HTML form in our edit View:
 ```
-<h1>Edit article</h1>
-<form id="editArticleForm" action="/articles/<%- article.id %>" method="PUT">
+<h1>Edit Post</h1>
+<form id="editForm" action="/blog_posts/<%- post.id %>" method="PUT">
   <label for="title">Title</label>
-  <input type="text" name="title" value="<%- article.title %>">
+  <input type="text" name="title" value="<%- post.title %>">
 
   <label for="text">Text</label>
-  <input type="text" name="text" value="<%- article.text %>">
+  <input type="text" name="text" value="<%- post.text %>">
 
-  <button type="submit">Update Article</button>
+  <button type="submit">Update Post</button>
 </form>
-<a href="http://localhost:3000/articles">All articles</a>
+<a href="http://localhost:3000/blog_posts">All Posts</a>
 <script type="text/javascript">
   (function() {
-    var form = document.getElementById("editArticleForm");
+    var form = document.getElementById("editForm");
     form.addEventListener("submit", function() {
       event.preventDefault();
 
       var xhr = new XMLHttpRequest();
 
-      xhr.open('PUT', "/articles/<%- article.id %>", true);
+      xhr.open('PUT', "/blog_posts/<%- post.id %>", true);
       xhr.setRequestHeader('Content-type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
@@ -325,46 +325,46 @@ And then we just need to create our HTML form in our edit View:
   }());
 </script>
 ```
-Notice that instead of a POST to `/articles` we are going to PUT to `/articles/:id` instead. This will go to our `update` action that we define via:
+Notice that instead of a POST to `/blog_posts` we are going to PUT to `/blog_posts/:id` instead. This will go to our `update` action that we define via:
 ```
-$ ./bin/boring.sh generate action update Articles
+$ ./bin/boring.sh generate action update BlogPosts
 ```
 Then we can add the following code to make sure that we save the new values:
 ```
 static async update(req, res) {
-  const article = await Article.find(req.params.id);
+  const post = await BlogPost.find(req.params.id);
 
-  await article.update({
+  await post.update({
     title: req.body.title,
     text: req.body.text
   });
 
-  res.redirectTo(`/articles/${article.id}`);
+  res.redirectTo(`/blog_posts/${post.id}`);
 }
 ```
-Finally, we want to show a link to edit each article in our list and on the `show` View for each Article. Add this to your forEach in your `index` View:
+Finally, we want to show a link to edit each post in our list and on the `show` View for each BlogPosts. Add this to your forEach in your `index` View:
 ```
-<td><a href="/articles/<%- article.id %>/edit">Edit</a></td>
+<td><a href="/blog_posts/<%- post.id %>/edit">Edit</a></td>
 ```
 
-### Deleting Articles
-We use the `destroy` Action to delete an Article. That will be a `DELETE /articles/:id` HTTP request. Create your delete action:
+### Deleting BlogPosts
+We use the `destroy` Action to delete a BlogPost. That will be a `DELETE /blog_posts/:id` HTTP request. Create your delete action:
 ```
-$ ./bin/boring.sh generate action destroy Articles
+$ ./bin/boring.sh generate action destroy BlogPosts
 ```
 Then add the code to our destroy action:
 ```
 static async destroy(req, res) {
-  const article = await Article.find(req.params.id);
+  const post = await BlogPost.find(req.params.id);
 
-  await article.destroy();
+  await post.destroy();
 
-  res.redirectTo("/articles");
+  res.redirectTo("/blog_posts");
 }
 ```
 Finally just add a Delete link to our `table`:
 ```
-<td><a class="delete-link" data-delete="<%- article.id %>" href="#">Delete</a></td>
+<td><a class="delete-link" data-delete="<%- post.id %>" href="#">Delete</a></td>
 ```
 and a little Javascript to our page to make the clicks work:
 ```
@@ -378,7 +378,7 @@ and a little Javascript to our page to make the clicks work:
         var xhr = new XMLHttpRequest();
         var id = link.dataset.delete;
 
-        xhr.open('DELETE', "http://localhost:3000/articles/" + id + "/destroy", true);
+        xhr.open('DELETE', "http://localhost:3000/blog_posts/" + id + "/destroy", true);
         xhr.setRequestHeader('Content-type', 'application/json');
         xhr.setRequestHeader('Accept', 'application/json');
         xhr.onreadystatechange = function() {
@@ -395,50 +395,50 @@ and a little Javascript to our page to make the clicks work:
 </script>
 ```
 
-Congratulations! You can now list, create, show, update and delete Articles for your Blog.
+Congratulations! You can now list, create, show, update and delete BlogPosts for your Blog.
 
 ## Adding Comments
-Now lets add the ability for people to comment on our Articles. To do that we'll need to _associate_ any Comment in our system with the Article the comment was left on. To do that, we create a new model with a special key pair of `article:references` like so:
+Now lets add the ability for people to comment on our BlogPosts. To do that we'll need to _associate_ any Comment in our system with the BlogPost the comment was left on. To do that, we create a new model with a special key pair of `blog_post:references` like so:
 ```
-$ ./bin/boring.sh generate model Comment commenter:string body:text article:references
+$ ./bin/boring.sh generate model Comment commenter:string body:text blog_post:references
 ```
 Now let's talk about what we just did with that keyword.
 
 ### Associating Database Tables
 If you look at the migration file that was created, you'll see something different than our prior migration:
 ```
-table.uuid('article_id').notNullable();
-table.foreign("article_id").references("id").inTable("articles");
+table.uuid('blog_post_id').notNullable();
+table.foreign("blog_post_id").references("id").inTable("blog_posts");
 ```
-Then in the Comment Model you'll notice an attribute that says a Comment _belongs to_ an Article:
+Then in the Comment Model you'll notice an attribute that says a Comment _belongs to_ a BlogPost:
 ```
 get belongsTo() {
-  return ["articles"];
+  return ["blog_posts"];
 }
 ```
 Now migrate the database again in the terminal to create the new `comments` table:
 ```
 $ ./bin/boring.sh migrate
 ```
-To wrap up, you need to edit the Article Model to add a property to show it `has many Comments`:
+To wrap up, you need to edit the BlogPost Model to add a property to show it `has many Comments`:
 ```
 get hasMany() {
   return ["comments"];
 }
 ```
-These properties allow you to have an instance of an Article `article` where you can reference the property `comments` to get a list of Comments for that Article like so:
+These properties allow you to have an instance of a BlogPost `post` where you can reference the property `comments` to get a list of Comments for that BlogPost like so:
 ```
-const comments = await article.comments;
+const comments = await post.comments;
 ```
-Or you can get the Article for a Comment like so:
+Or you can get the BlogPost for a Comment like so:
 ```
-const article = await comment.article;
+const post = await comment.blogPost;
 ```
 
 ### Nested Routes
-By associating our 2 Models, we're saying that URLs for Comments should be prepended with `/articles/:id`. That's not always the case but for now we're going to assume so. That means these routes are treated the same:
+By associating our 2 Models, we're saying that URLs for Comments should be prepended with `/blog_posts/:id`. That's not always the case but for now we're going to assume so. That means these routes are treated the same:
 ```
-GET /articles/:article_id/comments/:comment_id
+GET /blog_posts/:blog_post_id/comments/:comment_id
 GET /comments/:id
 ```
 
@@ -447,7 +447,7 @@ To begin creating Comments, we need to create a controller:
 ```
 $ ./bin/boring.sh generate controller Comments
 ```
-To begin creating comments, we'll update our `show` Article template to have a form for creating new comments. Add the following code to it:
+To begin creating comments, we'll update our `show` BlogPost template to have a form for creating new comments. Add the following code to it:
 ```
 <form id="createCommentForm" method="POST">
   <label for="title">Commenter</label>
@@ -466,7 +466,7 @@ To begin creating comments, we'll update our `show` Article template to have a f
 
       var xhr = new XMLHttpRequest();
 
-      xhr.open('POST', "/articles/<%- article.id %>/comments", true);
+      xhr.open('POST', "/blog_posts/<%- post.id %>/comments", true);
       xhr.setRequestHeader('Content-type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
@@ -490,37 +490,37 @@ $ ./bin/boring.sh generate action create Comments
 ```
 Then we can update our create Comment Action:
 ```
-const Article = require('../models/Article');
+const BlogPost = require('../models/BlogPost');
 const Comment = require('../models/Comment');
 const uuid = require('uuid');
 
 module.exports = class CommentsController {
   static async create(req, res) {
-    const article = await Article.find(req.params["article_id"]);
+    const post = await BlogPost.find(req.params["blog_post_id"]);
     const comment = new Comment({
       id: uuid.v4(),
       commenter: req.body.commenter,
       body: req.body.body,
-      articleId: article.id
+      blogPostId: post.id
     });
 
     await comment.save()
 
-    res.redirectTo(`/articles/${article.id}`);
+    res.redirectTo(`/blog_posts/${post.id}`);
   }
 };
 ```
-Next we can load the comments for our Article by importing our Comment model and updating our Article Controller's `show` Action to load comments:
+Next we can load the comments for our BlogPost by importing our Comment model and updating our BlogPost Controller's `show` Action to load comments:
 ```
 const Comment = require('../models/Comment');
 ```
 and
 ```
-article.comments = await Comment.findBy({
-  articleId: article.id
+post.comments = await Comment.findBy({
+  blogPostId: post.id
 });
 ```
-and then we can show the comments in our `articles/show.html.ejs` View like so:
+and then we can show the comments in our `blog_posts/show.html.ejs` View like so:
 ```
 <table>
   <tr>
@@ -529,7 +529,7 @@ and then we can show the comments in our `articles/show.html.ejs` View like so:
     <th colspan="3"></th>
   </tr>
 
-  <% article.comments.forEach(function(comment){ %>
+  <% post.comments.forEach(function(comment){ %>
     <tr>
       <td><%- comment.commenter %></td>
       <td><%- comment.body %></td>
@@ -582,14 +582,14 @@ Next we need to just wire that up in our Comments controller:
 ```
 static async destroy(req, res) {
   const comment = await Comment.find(req.params["id"]);
-  const article = await Article.find(comment.articleId);
+  const post = await BlogPost.find(comment.blogPostId);
 
   await comment.destroy();
 
-  res.redirectTo(`/articles/${article.id}`);
+  res.redirectTo(`/blog_posts/${post.id}`);
 }
 ```
-Congratulations! Now you can delete comments on your articles.
+Congratulations! Now you can delete comments on your posts.
 
 #### Cascading Deletes
 WIP 
