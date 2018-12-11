@@ -55,7 +55,12 @@ module.exports = class Author extends ActiveRecord {
 This creates a Model that maps to an `authors` table in your database. All columns in your database will automatically be converted to camelCase and can be referenced in your Model.
 
 ## Overriding Conventions
-Currently, it isnt possible to override the standard conventions. This is currently planned as part of the V1 Release.
+Currently, the only possible override is for the table name backing the model. For instance, if you want a `BlogPost` Model but have a legacy table named `articles` you can add this code to your BlogPost Model:
+```
+static get tableName() {
+  return "articles";
+}
+```
 
 ## Migrations
 ActiveRecord Migrations are managed via [Knex](https://knexjs.org/). An example of a migration file might look like:
