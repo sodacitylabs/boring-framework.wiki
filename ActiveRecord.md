@@ -38,19 +38,47 @@ ActiveRecord has conventions for building database tables as well. For table nam
 By default, `id` columns are `uuid` types. This helps to avoid out of space issues with standard auto-incrementing numbers as well as contention amongst resources. Additonal columns for record keeping will be used for when records were created and last updated.
 
 ## Creating Models
-WIP
+Creating ActiveRecord Models is quick and easy. Suppose you already have a table, Authors, that was not created via Boring. You can create a new model like so:
+
+```
+const db = require('../../db');
+const Boring = require('@sodacitylabs/boring-framework');
+const ActiveRecord = Boring.Model.ActiveRecord;
+
+module.exports = class Author extends ActiveRecord {
+  constructor(attrs) {
+    super(attrs);
+  }
+};
+```
+
+This creates a Model that maps to an `authors` table in your database. All columns in your database will automatically be converted to camelCase and can be referenced in your Model.
 
 ## Overriding Conventions
-WIP
-
-## CRUD Operations
-WIP
+Currently, it isnt possible to override the standard conventions. This is currently planned as part of the V1 Release.
 
 ## Migrations
-WIP
+ActiveRecord Migrations are managed via [Knex](https://knexjs.org/). An example of a migration file might look like:
+
+```
+exports.up = async function(knex) {
+  await knex.schema.dropTableIfExists('blog_posts');
+  await knex.schema.createTable('blog_posts', (table) => {
+    table.uuid('id').primary();
+    table.string('title');
+    table.text('text');
+
+    table.timestamps(true, true);
+  });
+};
+
+exports.down = async function(knex) {
+  await knex.schema.dropTableIfExists('blog_posts');
+};
+```
 
 ## Validations
-WIP
+Currently, it isnt possible to add validations. This is currently a potential candidate as part of the V1 Release.
 
 ## Callbacks
-WIP
+Currently, it isnt possible to add callbacks. This is not currently planned as part of any release.
