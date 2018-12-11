@@ -3,6 +3,7 @@ ActiveRecord is the M in MVC - the model - which is the layer for representing b
 
 One key point of ActiveRecord is that your objects will have both the shape of your data, as well as logic for manipulating that data. Using ActiveREcord effectively will keep your data and logic isolated to a Model, as well as writing less database access code. Using ActiveRecord conventions will significantly lessen the overhead of maintaining and interacting with your database.
 
+
 ## Core Features
 ActiveRecords have a limited set of features that you'll commonly use to interact with your database.
 
@@ -16,11 +17,25 @@ ActiveRecords have a limited set of features that you'll commonly use to interac
 | `save` | insert or update a row in the database based on the model values |
 | `update` | update a row in the database based on the model values |
 
+
 ## Naming Conventions
 ActiveRecord uses specific naming conventions for mapping Models to database table names and columns. A Model should have a singular form while the database table will be Plural. The database table name and columns are also snake-cased around capital letters so `BlogPost` would map to `blog_posts` whereas `Blogpost` would map to `blogposts`.
 
+| Model | Table Name |
+| --------- | ----------- |
+| `BlogPost` | `blog_posts` |
+| `Comment` | `comments` |
+
+
 ## Schema Conventions
-WIP 
+ActiveRecord has conventions for building database tables as well. For table names, snake-cased plural form is used. For column names within those tables, snake-cased singular form is used. Our tables from above might look something like
+
+| blog_posts | comments |
+| --------- | ----------- |
+| id | id |
+|  | blog_post_id |
+
+By default, `id` columns are `uuid` types. This helps to avoid out of space issues with standard auto-incrementing numbers as well as contention amongst resources. Additonal columns for record keeping will be used for when records were created and last updated.
 
 ## Creating Models
 WIP
