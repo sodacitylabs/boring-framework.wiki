@@ -6,3 +6,6 @@ It's easy to get started with The Boring Framework. Check out the guide [here](h
 
 ## ActiveRecord
 ActiveRecord is how you'll deal with databases. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/ActiveRecord) to learn about database migrations, model creation and persisting data to your database.
+
+## Testing
+Testing is baked into Boring at it's core. The test runner itself is used to run Boring's own test suite. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/Testing-Boring-Apps) to get started writing tests for your own applications.
