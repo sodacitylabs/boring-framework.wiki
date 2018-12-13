@@ -41,6 +41,7 @@ From there you can see the different folders and files that were created for you
 | config/ | Configuration for your application's routes, database etc. |
 | db/ | Your database connection, migrations, etc. |
 | node_modules/ | Your installed npm dependencies |
+| test/ | Your test code for your application |
 | .editorconfig | Your development IDE configurations |
 | .eslintignore | Files and folders that ESLint should not style check |
 | .eslintrc.json | The linting rules for you project. Can be overridden in sub-directories. |
