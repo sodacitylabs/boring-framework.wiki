@@ -7,12 +7,44 @@ Your `test` folder is setup for you by default when you create a `new` project. 
 | File / Folder | Purpose |
 | ------------- | ------- |
 | controllers/ | http based tests for your controller actions |
-| e2e/ | browser-based tests of user flows |
 | fixtures/ | scaffolding of fake test data |
 | helpers/ | tests of shared code used throughout your app |
-| jobs/ | tests of the asynchronous workers |
-| mailers/ | testing your email functionality |
 | models/ | testing the shape and behavior of data |
 
 ## Test Environment
 Your test suite will always be run with NODE_ENV=test and draws its configurations from your `/config` folder just like any other environment you may have.
+
+## Your first test
+If you followed along in [Getting Started](https://github.com/sodacitylabs/boring-framework/wiki/Getting-Started) then you'll recall creating your BlogPost Model with:
+```
+$ ./bin/boring.sh generate controller BlogPosts new
+```
+That also created some additional files for you:
+```
+db/migrations/20181112093821_create_blog_posts.js
+app/models/BlogPost.js
+test/models/BlogPostTest.js
+```
+Your test file defaults to this:
+```
+const db = require("../../db");
+const Boring = require("@sodacitylabs/boring-framework");
+const ActiveTest = Boring.Test.ActiveTest;
+
+module.exports = class BlogPostTest extends ActiveTest {
+  constructor(attrs) {
+    super(attrs);
+  }
+
+  // async "returns true"() {
+  //   return true;
+  // }
+
+  // async "returns false"() {
+  //   throw new Error('failed');
+  // }
+};
+```
+
+### Creating tests
+The Boring Test Runner loads all of your test classes and then assumes that all of your functions - declared as strings - are the test cases you would like to run. You dont have to declare them as strings, it's just as easy to turn the functions above into `returnsTrue` or `returnsFalse` and the Test Runner will process them just the same. However, as your names become longer, sentence form becomes much nicer to read and reason about.
