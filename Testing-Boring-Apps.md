@@ -32,8 +32,8 @@ const Boring = require("@sodacitylabs/boring-framework");
 const ActiveTest = Boring.Test.ActiveTest;
 
 module.exports = class BlogPostTest extends ActiveTest {
-  constructor(attrs) {
-    super(attrs);
+  constructor() {
+    super();
   }
 
   // async "returns true"() {
