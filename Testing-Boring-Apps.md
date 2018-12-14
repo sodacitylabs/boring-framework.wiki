@@ -37,11 +37,11 @@ module.exports = class BlogPostTest extends ActiveTest {
   }
 
   // async "returns true"() {
-  //   return true;
+  //   return this.assert(true).equals(true);
   // }
 
   // async "returns false"() {
-  //   throw new Error('failed');
+  //   return this.assert(true).equals(false);
   // }
 };
 ```
