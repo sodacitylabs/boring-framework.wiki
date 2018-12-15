@@ -178,10 +178,12 @@ $ ./bin/boring.sh migrate
 
 Next we'll update our `create` Action to save our form's data into the database. Update the `create` endpoint to create an instance of your BlogPost model and then save it to the database. Then redirect to that BlogPosts' details page:
 ```
+const Boring = require('@sodacitylabs/boring-framework');
+const RequestController = Boring.Controller.RequestController;
 const BlogPost = require('../models/BlogPost');
 const uuid = require('uuid');
 
-module.exports = class BlogPostsController {
+module.exports = class BlogPostsController extends RequestController {
   static async create(req, res) { 
     const post = new BlogPost({id: uuid.v4(), title: req.body.title, text: req.body.text});
 
