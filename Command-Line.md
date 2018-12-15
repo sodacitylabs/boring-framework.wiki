@@ -42,7 +42,12 @@ However, you are not limited to these commands. As you become more comfortable u
 **WIP**
 
 ## Routes
-**WIP**
+The `routes` command will crawl your project for Controllers and Actions to print them out to the console. An example might look something like this:
+
+| Verb | URL | Controller#Action |
+| ------------- | ------- | ---- |
+| GET | /hello | hello#index |
+| GET | / | hello#index |
 
 ## Todo
 **WIP**
