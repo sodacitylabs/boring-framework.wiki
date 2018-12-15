@@ -35,9 +35,9 @@ Your test file defaults to this:
 ```
 const db = require("../../db");
 const Boring = require("@sodacitylabs/boring-framework");
-const ActiveTest = Boring.Test.ActiveTest;
+const UnitTest = Boring.Test.UnitTest;
 
-module.exports = class BlogPostTest extends ActiveTest {
+module.exports = class BlogPostTest extends UnitTest {
   constructor() {
     super();
   }
@@ -75,7 +75,7 @@ ArticleTest
 { AssertionError [ERR_ASSERTION]: true === false
     at Object.equals (/boring-framework/src/core/test/index.js:9:23)
     at ArticleTest.returns false (/blog/test/models/ArticleTest.js:15:30)
-    at runActiveTests (/boring-framework/src/core/cli/test.js:15:39)
+    at runTests (/boring-framework/src/core/cli/test.js:15:39)
     at <anonymous>
     at process._tickCallback (internal/process/next_tick.js:188:7)
     at Function.Module.runMain (module.js:695:11)
