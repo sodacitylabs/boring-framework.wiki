@@ -1,14 +1,15 @@
 # ActiveRecord
 ActiveRecord is the M in MVC - the model - which is the layer for representing business data and (sometimes) logic. [ActiveRecord](https://en.wikipedia.org/wiki/Active_record_pattern) was coined by [Martin Fowler](https://www.martinfowler.com/eaaCatalog/activeRecord.html) in his 2003 book _Patterns of Enterprise Application Architecture_. 
 
-One key point of ActiveRecord is that your objects will have both the shape of your data, as well as logic for manipulating that data. Using ActiveREcord effectively will keep your data and logic isolated to a Model, as well as writing less database access code. Using ActiveRecord conventions will significantly lessen the overhead of maintaining and interacting with your database.
+One key point of ActiveRecord is that your objects will have both the shape of your data, as well as logic for manipulating that data. Using ActiveRecord effectively will keep your data and logic isolated to a Model, as well as writing less database access code. Using ActiveRecord conventions will significantly lessen the overhead of maintaining and interacting with your database.
 
 
 ## Core Features
-ActiveRecords have a limited set of features that you'll commonly use to interact with your database.
+ActiveRecords have a limited set of functions that you'll commonly use to interact with your database.
 
 | Function | Description |
 | --------- | ----------- |
+| `all` | get all rows in your database for a given model |
 | `create` | insert a new row in your database based on the model values |
 | `destroy` | delete a row from your database based on the model's `id` |
 | `find` | find a row from your database based on the given `id` value |
