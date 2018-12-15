@@ -3,7 +3,7 @@ Controllers are the C in MVC - the controller - which is the layer for handling 
 
 
 ## Naming Conventions
-Controllers are named using the _plural_ form of a Resource i.e. a Controller for handling requests for a BlogPost, would go to a BlogPostsController. 
+Controllers are named using the _plural_ form of a Resource i.e. a Controller for handling requests for a `BlogPost` Model, would go to a `BlogPostsController`. 
 
 _Note:_ it's currently not possible to override this default behavior. In a future release, you'll be able to create custom route mappings to a particular controller.
 
