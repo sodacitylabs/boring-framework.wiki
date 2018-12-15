@@ -4,6 +4,9 @@ Welcome to The Boring Framework, a [Rails](https://rubyonrails.org/)-inspired MV
 ## Getting Started
 It's easy to get started with The Boring Framework. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/Getting-Started) to create your website, server and database (or hook up your own).
 
+## The Command Line
+The Command Line is the primary way to interact with Boring. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/Command-Line) to see the commands available to you.
+
 ## ActiveRecord
 ActiveRecord is how you'll deal with databases. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/ActiveRecord) to learn about database migrations, model creation and persisting data to your database.
 
