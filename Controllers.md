@@ -30,10 +30,12 @@ When dealing with Views for rendering UIs the same naming conventions are:
 
 Those functions are then implemented in your Controllers like so:
 ```
+const Boring = require('@sodacitylabs/boring-framework');
+const RequestController = Boring.Controller.RequestController;
 const Article = require('../models/Article');
 const uuid = require('uuid');
 
-module.exports = class ArticlesController {
+module.exports = class ArticlesController extends RequestController {
   static async create(req, res) {
     const post = new Article({id: uuid.v4(), title: req.body.title, text: req.body.text});
 
@@ -42,6 +44,40 @@ module.exports = class ArticlesController {
     res.redirectTo(`/articles/${post.id}`);
   }
 };
+```
+
+## URL Handling
+When an incoming HTTP Request is seen, Boring will attempt to parse the URL enough to determine which Controller / Action to send the Request and Response to. URLs are pattern-matched as shown above so getting a specific Customer at `/customers/123456` would map to `/customers/:id`. The Request object in your controller would then have a `params` property on it that looks like:
+
+```
+req: {
+  params: {
+    id: 1234567
+  }
+  // additional properties
+}
+```
+
+For POST and PUT based HTTP requests, Boring will also attach a `body` property to the Request that might look something like:
+
+```
+req: {
+  body: {
+    name: {
+      first: `My First Name`,
+      last: `My Last Name
+    }
+  }
+  // additional properties
+}
+```
+
+You can also parse the URL yourself in your code, should you need to, to get query string, hash, etc. information like so:
+
+```
+const url = require('url'); // require in the Node.js module
+
+const parsedURL = url.parse(req.url); // parse the URL in your Controller code
 ```
 
 ## Request and Response Objects
@@ -56,4 +92,13 @@ Boring will attempt to add additional properties to the object at runtime to hel
 | send | a short-hand function for sending an http response |
 | redirectTo | a short-hand function for redirecting to a different URL |
 | render | will render a UI template and return it as HTML on the response | 
+
+## HTTP vs HTTPS
+Currently, Boring only supports HTTP listening. In a future release this will be configurable.
+
+## Middlewares
+Middleware are functions that you can specify to run before every action gets invoked. Currently, middlewares are not supported and should be done inside of your Controller Action. 
+
+## Rescuing
+Rescuing is the ability to define behavior should an Error be thrown either in the routing process or inside of a Controller Action. For now, that behavior is not implemented and is left up to you to write the code for should you need it.
 
