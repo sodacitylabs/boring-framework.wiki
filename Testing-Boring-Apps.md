@@ -96,3 +96,63 @@ and the test failures will then log AssertionErrors with your custom message lik
 ```
 { AssertionError [ERR_ASSERTION]: true should equal true
 ```
+
+## Testing Controllers
+When testing controllers, we're performing what Boring terms _IntegrationTests_. They test the integrated system as a whole. When you create a new Controller, Boring will creating an IntegrationTest for you as well.
+```
+const Boring = require('@sodacitylabs/boring-framework');
+const IntegrationTest = Boring.Test.IntegrationTest;
+
+module.exports = class ControllerTest extends IntegrationTest {
+  constructor(attrs) {
+    super(attrs);
+  }
+  // async "returns true"() {
+  //   return true;
+  // }
+  // async "fails"() {
+  //   throw new Error("test failed");
+  // }
+};
+```
+
+### Your first IntegrationTest
+Lets create an integration test to load the Hello homepage we created in our GettingStarted guide. To do that, go into your HelloControllerTest.js file under `test/controllers` and add a new test:
+
+```
+async "gets page"() {
+    const res = await this.get("http://localhost:3000/");
+
+    this.assert(res.status.code).equals(200);
+
+    return true;
+}
+```
+Now if you run the tests again, you should see that your IntegrationTest passed.
+
+### Creating additional tests
+At some point, you'll want to test more than just fetching pages. You have the following http verbs available in an IntegrationTest:
+
+- get
+- post
+- put
+- delete
+
+As an example, we can write a test to _create_ a BlogPost like so:
+```
+async "creates blog post"() {
+    const res = await this.post({
+      uri: "http://localhost:3000/blog_posts",
+      method: "POST",
+      body: {
+        title: 'testing my controller!',
+        text: 'this test is for testing my controller!'
+      },
+      json: true
+    });
+
+    this.assert(res.status.code).equals(303);
+
+    return true;
+  }
+```
