@@ -18,5 +18,8 @@ Controllers handle incoming HTTP requests for your application via standard _Act
 ## Database Migrations
 Migrations allow you to manage your database schema over time. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/Database-Migrations).
 
+## Sending Emails
+You can send emails with Boring. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/Sending-Emails).
+
 ## Testing
 Testing is baked into Boring at it's core. The test runner itself is used to run Boring's own test suite. Check out the guide [here](https://github.com/sodacitylabs/boring-framework/wiki/Testing-Boring-Apps) to get started writing tests for your own applications.
