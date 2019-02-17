@@ -100,7 +100,7 @@ this will print all our defined routes by finding every action defined in the ap
 
 | Verb | URL | Controller#Action |
 | ------------- | ------- | ---- |
-| GET | /hello | hello#index |
+| GET | /hellos | hello#index |
 | GET | / | hello#index |
 
 Next we'll build out the various features to create and view the BlogPosts in our blog.
@@ -144,8 +144,8 @@ To create BlogPosts we'll need a form in our HTML. Add this code below your titl
       xhr.setRequestHeader('Content-type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
-        if ((xhr.status === 200 || xhr.status === 201) && xhr.readyState === 4) {
-          window.location.href = xhr.responseURL;
+        if (xhr.status === 201 && xhr.readyState === 4) {
+          window.location.href = xhr.responseText;
           return;
         }
       };
@@ -174,7 +174,7 @@ $ ./bin/boring.sh generate model BlogPost title:string text:text
 ```
 You just created a new Model with 2 attributes: title and text. Those attributes are automatically mapped to the `blog_posts` table created by the database _Migration_. Migrations make it easy to create and modify tables as well as other tasks for managing your database. Migration files always start with a timestamp to ensure that they're run in chronological order. To run your migrations we can use the CLI again:
 ```
-$ ./bin/boring.sh migrate
+$ ./bin/boring.sh migrate up
 ```
 
 Next we'll update our `create` Action to save our form's data into the database. Update the `create` endpoint to create an instance of your BlogPost model and then save it to the database. Then redirect to that BlogPosts' details page:
@@ -182,15 +182,14 @@ Next we'll update our `create` Action to save our form's data into the database.
 const Boring = require('@sodacitylabs/boring-framework');
 const RequestController = Boring.Controller.RequestController;
 const BlogPost = require('../models/BlogPost');
-const uuid = require('uuid');
 
 module.exports = class BlogPostsController extends RequestController {
   static async create(req, res) { 
-    const post = new BlogPost({id: uuid.v4(), title: req.body.title, text: req.body.text});
+    const post = new BlogPost({ title: req.body.title, text: req.body.text });
 
     await post.save();
 
-    res.redirectTo(`/blog_posts/${post.id}`);
+    res.send(201, `/blog_posts/${post.id}`);
   }
   // .... other code
 };
@@ -212,7 +211,7 @@ static async show(req, res) {
   });
 }
 ```
-`Find` is a function of ActiveRecord Models that looks for a specific `id` in our database. Passing our `post` variable to the render function makes sure that we can reference it in our Embedded Javascript (EJS) templates. Now replace the contents of the `show` view with:
+`Find` is a function of ActiveRecord Models that looks for a specific `id` in your database. Passing the `post` variable to the render function makes sure that we can reference it in our Embedded Javascript (EJS) templates. Now replace the contents of the `show` view with:
 ```
 <p>
   <strong>Title:</strong>
@@ -314,8 +313,8 @@ And then we just need to create our HTML form in our edit View:
       xhr.setRequestHeader('Content-type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
-        if ((xhr.status === 200 || xhr.status === 201) && xhr.readyState === 4) {
-          window.location.href = xhr.responseURL;
+        if (xhr.status === 200 && xhr.readyState === 4) {
+          window.location.href = xhr.responseText;
           return;
         }
       };
@@ -342,7 +341,7 @@ static async update(req, res) {
     text: req.body.text
   });
 
-  res.redirectTo(`/blog_posts/${post.id}`);
+  res.send(200, `/blog_posts/${post.id}`);
 }
 ```
 Finally, we want to show a link to edit each post in our list and on the `show` View for each BlogPosts. Add this to your forEach in your `index` View:
@@ -362,7 +361,7 @@ static async destroy(req, res) {
 
   await post.destroy();
 
-  res.redirectTo("/blog_posts");
+  res.send(200, "/blog_posts");
 }
 ```
 Finally just add a Delete link to our `table`:
@@ -385,8 +384,8 @@ and a little Javascript to our page to make the clicks work:
         xhr.setRequestHeader('Content-type', 'application/json');
         xhr.setRequestHeader('Accept', 'application/json');
         xhr.onreadystatechange = function() {
-          if ((xhr.status === 200 || xhr.status === 201) && xhr.readyState === 4) {
-            window.location.href = xhr.responseURL;
+          if (xhr.status === 200 && xhr.readyState === 4) {
+            window.location.href = xhr.responseText;
             return;
           }
         };
