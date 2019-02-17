@@ -385,7 +385,7 @@ and a little Javascript to our page to make the clicks work:
         xhr.setRequestHeader('Accept', 'application/json');
         xhr.onreadystatechange = function() {
           if (xhr.status === 200 && xhr.readyState === 4) {
-            window.location.href = xhr.responseText;
+            window.location.reload();
             return;
           }
         };
