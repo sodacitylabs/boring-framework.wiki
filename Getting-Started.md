@@ -380,7 +380,7 @@ and a little Javascript to our page to make the clicks work:
         var xhr = new XMLHttpRequest();
         var id = link.dataset.delete;
 
-        xhr.open('DELETE', "http://localhost:3000/blog_posts/" + id + "/destroy", true);
+        xhr.open('DELETE', "http://localhost:3000/blog_posts/" + id, true);
         xhr.setRequestHeader('Content-type', 'application/json');
         xhr.setRequestHeader('Accept', 'application/json');
         xhr.onreadystatechange = function() {
