@@ -82,7 +82,7 @@ You'll see that several folders and files are created for you. Open the `app/vie
 To tell Boring that you want your "Hello, World" page to be your default HTML page, open `config/index.js` and set the default Controller and Action to send requests to:
 ```
 "routes": {
-  "root": "hello#index" // the hello Controller's index Action is the default
+  "root": "Hello#index" // the hello Controller's index Action is the default
 }
 ```
 This tells Boring that any requests to the "/" URL of your server should send that request to the hello Controller's index Action. Start the web server again and go to [http://localhost:3000](http://localhost:3000). You should see your "Hello, World" page.
