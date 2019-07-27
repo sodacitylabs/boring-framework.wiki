@@ -420,7 +420,7 @@ get belongsTo() {
 ```
 Now migrate the database again in the terminal to create the new `comments` table:
 ```
-$ ./bin/boring.sh migrate
+$ ./bin/boring.sh migrate up
 ```
 To wrap up, you need to edit the BlogPost Model to add a property to show it `has many Comments`:
 ```
