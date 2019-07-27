@@ -409,7 +409,7 @@ Now let's talk about what we just did with that keyword.
 ### Associating Database Tables
 If you look at the migration file that was created, you'll see something different than our prior migration:
 ```
-table.uuid('blog_post_id').notNullable();
+table.bigIncrements('blog_post_id').notNullable();
 table.foreign("blog_post_id").references("id").inTable("blog_posts");
 ```
 Then in the Comment Model you'll notice an attribute that says a Comment _belongs to_ a BlogPost:
@@ -494,13 +494,11 @@ Then we can update our create Comment Action:
 ```
 const BlogPost = require('../models/BlogPost');
 const Comment = require('../models/Comment');
-const uuid = require('uuid');
 
 module.exports = class CommentsController {
   static async create(req, res) {
     const post = await BlogPost.find(req.params["blog_post_id"]);
     const comment = new Comment({
-      id: uuid.v4(),
       commenter: req.body.commenter,
       body: req.body.body,
       blogPostId: post.id
