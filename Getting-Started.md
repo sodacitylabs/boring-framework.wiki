@@ -473,7 +473,7 @@ To begin creating comments, we'll update our `show` BlogPost template to have a 
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
         if ((xhr.status === 200 || xhr.status === 201) && xhr.readyState === 4) {
-          window.location.href = xhr.responseURL;
+          location.reload();
           return;
         }
       };
