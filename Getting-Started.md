@@ -506,7 +506,7 @@ module.exports = class CommentsController {
 
     await comment.save()
 
-    res.redirectTo(`/blog_posts/${post.id}`);
+    res.send(201, `/blog_posts/${post.id}`);
   }
 };
 ```
