@@ -402,7 +402,7 @@ Congratulations! You can now list, create, show, update and delete BlogPosts for
 ## Adding Comments
 Now lets add the ability for people to comment on our BlogPosts. To do that we'll need to _associate_ any Comment in our system with the BlogPost the comment was left on. To do that, we create a new model with a special key pair of `blog_post:references` like so:
 ```
-$ ./bin/boring.sh generate model Comment commenter:string body:text blog_post:references
+$ ./bin/boring.sh generate model Comment commenter:string body:text BlogPost:references
 ```
 Now let's talk about what we just did with that keyword.
 
