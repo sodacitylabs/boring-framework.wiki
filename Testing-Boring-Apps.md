@@ -38,8 +38,10 @@ test("returns false", () => {
 });
 ```
 
+Running the ``./bin/boring.sh test` command ( which is just a wrapper of `npm test` ) will fail because this is not a valid test for Jest to run. Let's fix that.
+
 ### Creating tests
-Update the appropriate test file based on your use cases.
+WIP
 
 ### Assertions
 Jest has [baked-in assertions](https://jestjs.io/docs/en/expect)
