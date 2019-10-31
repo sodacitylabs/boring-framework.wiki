@@ -25,15 +25,13 @@ If you followed along in [Getting Started](https://github.com/sodacitylabs/borin
 ```
 $ ./bin/boring.sh generate controller BlogPosts new
 ```
-That also created some additional files for you:
+That also created an additional file for you:
 ```
-db/migrations/20181112093821_create_blog_posts.js
-app/models/BlogPost.js
-test/models/BlogPostTest.js
+test/controllers/BlogPostsController.js
 ```
 Your test file defaults to this:
 ```
-const Controller = require("../../app/controllers/BlogPosts.js");
+const Controller = require("../../app/controllers/BlogPostsController.js");
 
 test("returns false", () => {
   return false;
