@@ -79,11 +79,9 @@ You'll see that several folders and files are created for you. Open the `app/vie
 ```
 
 ### Setting a default Page
-To tell Boring that you want your "Hello, World" page to be your default HTML page, open `config/index.js` and set the default Controller and Action to send requests to:
+To tell Boring that you want your "Hello, World" page to be your default HTML page, open `config/routes.js` and set the default Controller and Action to send requests to:
 ```
-"routes": {
-  "root": "Hello#index" // the hello Controller's index Action is the default
-}
+get("/","Hello#index");
 ```
 This tells Boring that any requests to the "/" URL of your server should send that request to the hello Controller's index Action. Start the web server again and go to [http://localhost:3000](http://localhost:3000). You should see your "Hello, World" page.
 
@@ -100,8 +98,8 @@ this will print all our defined routes by finding every action defined in the ap
 
 | Verb | URL | Controller#Action |
 | ------------- | ------- | ---- |
-| GET | /hellos | hello#index |
-| GET | / | hello#index |
+| GET | /hellos | Hello#index |
+| GET | / | Hello#index |
 
 Next we'll build out the various features to create and view the BlogPosts in our blog.
 
@@ -184,12 +182,11 @@ const RequestController = Boring.Controller.RequestController;
 const BlogPost = require('../models/BlogPost');
 
 module.exports = class BlogPostsController extends RequestController {
+  // .... other code
   static async create(req, res) { 
-    const post = new BlogPost({ title: req.body.title, text: req.body.text });
+    const post = await BlogPost.create({ title: req.body.title, text: req.body.text });
 
-    await post.save();
-
-    res.send(201, `/blog_posts/${post.id}`);
+    res.code(201).send(`/blog_posts/${post.id}`);
   }
   // .... other code
 };
