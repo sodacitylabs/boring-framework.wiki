@@ -413,7 +413,7 @@ Then in the Comment Model you'll notice an attribute that says a Comment _belong
 ```
 static relationMappings = {
     blogPost: {
-      relation: Model.BelongsToOneRelation,
+      relation: ActiveRecord.BelongsToOneRelation,
       modelClass: BlogPost,
       join: {
         from: "comments.blog_post_id",
@@ -430,7 +430,7 @@ To wrap up, you need to edit the BlogPost Model to add a property to show it `ha
 ```
   static relationMappings = {
     comments: {
-      relation: Model.HasManyRelation,
+      relation: ActiveRecord.HasManyRelation,
       modelClass: Comment,
       join: {
         from: 'blog_posts.id',
@@ -439,14 +439,7 @@ To wrap up, you need to edit the BlogPost Model to add a property to show it `ha
     }
   };
 ```
-These properties allow you to have an instance of a BlogPost `post` where you can reference the property `comments` to get a list of Comments for that BlogPost like so:
-```
-const comments = await post.comments;
-```
-Or you can get the BlogPost for a Comment like so:
-```
-const post = await comment.blogPost;
-```
+These properties allow you to have an instance of a BlogPost `post` where you can reference the property `comments` to get a list of Comments for that BlogPost. We'll discuss these more in-depth in another tutorial.
 
 ### Nested Routes
 By associating our 2 Models, we're saying that URLs for Comments should be prepended with `/blog_posts/:id`. That's not always the case but for now we're going to assume so. That means these routes are treated the same:
@@ -479,7 +472,7 @@ To begin creating comments, we'll update our `show` BlogPost template to have a 
 
       var xhr = new XMLHttpRequest();
 
-      xhr.open('POST', "/blog_posts/<%- post.id %>/comments", true);
+      xhr.open('POST', "/comments", true);
       xhr.setRequestHeader('Content-type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onreadystatechange = function() {
@@ -491,7 +484,8 @@ To begin creating comments, we'll update our `show` BlogPost template to have a 
 
       xhr.send(JSON.stringify({
         commenter: document.getElementsByName("commenter")[0].value,
-        body: document.getElementsByName("body")[0].value
+        body: document.getElementsByName("body")[0].value,
+        blogPostId: "<%- post.id %>"
       }));
     })
   }());
@@ -508,16 +502,13 @@ const Comment = require('../models/Comment');
 
 module.exports = class CommentsController {
   static async create(req, res) {
-    const post = await BlogPost.find(req.params["blog_post_id"]);
-    const comment = new Comment({
+    const comment = await Comment.create({
       commenter: req.body.commenter,
       body: req.body.body,
-      blogPostId: post.id
+      blogPostId: req.body.blogPostId
     });
 
-    await comment.save()
-
-    res.code(201).send(`/blog_posts/${post.id}`);
+    res.code(201).send(`/blog_posts/${blogPostId}`);
   }
 };
 ```
