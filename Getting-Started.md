@@ -411,9 +411,16 @@ table.foreign("blog_post_id").references("id").inTable("blog_posts");
 ```
 Then in the Comment Model you'll notice an attribute that says a Comment _belongs to_ a BlogPost:
 ```
-get belongsTo() {
-  return ["blog_posts"];
-}
+static relationMappings = {
+    blogPost: {
+      relation: Model.BelongsToOneRelation,
+      modelClass: BlogPost,
+      join: {
+        from: "comments.blog_post_id",
+        to: "blog_posts.id"
+      }
+    }
+  };
 ```
 Now migrate the database again in the terminal to create the new `comments` table:
 ```
@@ -421,9 +428,16 @@ $ ./bin/boring.sh migrate up
 ```
 To wrap up, you need to edit the BlogPost Model to add a property to show it `has many Comments`:
 ```
-get hasMany() {
-  return ["comments"];
-}
+  static relationMappings = {
+    comments: {
+      relation: Model.HasManyRelation,
+      modelClass: Comment,
+      join: {
+        from: 'blog_posts.id',
+        to: 'comments.blog_post_id'
+      }
+    }
+  };
 ```
 These properties allow you to have an instance of a BlogPost `post` where you can reference the property `comments` to get a list of Comments for that BlogPost like so:
 ```
