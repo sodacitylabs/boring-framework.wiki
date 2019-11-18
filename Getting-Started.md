@@ -584,14 +584,10 @@ Next we need to just wire that up in our Comments controller:
 ```
 static async destroy(req, res) {
   const comment = await Comment.find(req.params["id"]);
-  const post = await BlogPost.find(comment.blogPostId);
 
-  await comment.destroy();
+  await Comment.destroy(comment.id);
 
-  res.redirectTo(`/blog_posts/${post.id}`);
+  res.code(201).send(`/blog_posts/${comment.blogPostId}`);
 }
 ```
 Congratulations! Now you can delete comments on your posts.
-
-#### Cascading Deletes
-WIP 
