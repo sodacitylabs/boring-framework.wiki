@@ -354,9 +354,7 @@ $ ./bin/boring.sh generate action destroy BlogPosts
 Then add the code to our destroy action:
 ```
 static async destroy(req, res) {
-  const post = await BlogPost.find(req.params.id);
-
-  await post.destroy();
+  await BlogPost.destroy(req.params.id);
 
   res.code(200).send("/blog_posts");
 }
