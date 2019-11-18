@@ -338,7 +338,7 @@ static async update(req, res) {
     text: req.body.text
   });
 
-  res.send(200, `/blog_posts/${post.id}`);
+  res.code(200).send(`/blog_posts/${post.id}`);
 }
 ```
 Finally, we want to show a link to edit each post in our list and on the `show` View for each BlogPosts. Add this to your forEach in your `index` View:
@@ -358,7 +358,7 @@ static async destroy(req, res) {
 
   await post.destroy();
 
-  res.send(200, "/blog_posts");
+  res.code(200).send("/blog_posts");
 }
 ```
 Finally just add a Delete link to our `table`:
@@ -503,7 +503,7 @@ module.exports = class CommentsController {
 
     await comment.save()
 
-    res.send(201, `/blog_posts/${post.id}`);
+    res.code(201).send(`/blog_posts/${post.id}`);
   }
 };
 ```
