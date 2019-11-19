@@ -409,7 +409,8 @@ table.foreign("blog_post_id").references("id").inTable("blog_posts");
 ```
 Then in the Comment Model you'll notice an attribute that says a Comment _belongs to_ a BlogPost:
 ```
-static relationMappings = {
+static get relationMappings() {
+  return {
     blogPost: {
       relation: ActiveRecord.BelongsToOneRelation,
       modelClass: BlogPost,
@@ -419,6 +420,7 @@ static relationMappings = {
       }
     }
   };
+};
 ```
 Now migrate the database again in the terminal to create the new `comments` table:
 ```
@@ -426,7 +428,8 @@ $ ./bin/boring.sh migrate up
 ```
 To wrap up, you need to edit the BlogPost Model to add a property to show it `has many Comments`:
 ```
-  static relationMappings = {
+  static get relationMappings() {
+  return {
     comments: {
       relation: ActiveRecord.HasManyRelation,
       modelClass: Comment,
@@ -436,6 +439,7 @@ To wrap up, you need to edit the BlogPost Model to add a property to show it `ha
       }
     }
   };
+};
 ```
 These properties allow you to have an instance of a BlogPost `post` where you can reference the property `comments` to get a list of Comments for that BlogPost. We'll discuss these more in-depth in another tutorial.
 
